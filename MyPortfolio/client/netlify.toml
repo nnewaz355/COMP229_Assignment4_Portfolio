@@ -1,0 +1,13 @@
+[build]
+  # Vite outputs to ../dist/app (shared with the Express server), relative to this base directory.
+  publish = "../dist/app"
+
+[build.environment]
+  # NODE_ENV and PORT are not secrets; their values match ordinary text in the repo.
+  SECRETS_SCAN_OMIT_KEYS = "NODE_ENV,PORT"
+
+# Single-page app fallback so client-side routes load on refresh.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
