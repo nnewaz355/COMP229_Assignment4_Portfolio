@@ -19,13 +19,17 @@ export default function Users() {
     useEffect(() => {
         const abortController = new AbortController();
         const signal = abortController.signal;
-        list(signal).then((data) => {
-            if (data?.error) {
-                console.log(data.error);
-            } else {
-                setUsers(data);
-            }
-        });
+        list(signal)
+            .then((data) => {
+                if (data?.error) {
+                    console.log(data.error);
+                } else if (Array.isArray(data)) {
+                    setUsers(data);
+                }
+            })
+            .catch((err) => {
+                if (err?.name !== "AbortError") console.error(err);
+            });
         return () => abortController.abort();
     }, []);
     return (
