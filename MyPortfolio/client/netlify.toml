@@ -6,6 +6,20 @@
   # NODE_ENV and PORT are not secrets; their values match ordinary text in the repo.
   SECRETS_SCAN_OMIT_KEYS = "NODE_ENV,PORT"
 
+# Proxy API and auth requests to the Express backend on Render.
+# These must come before the SPA fallback below.
+[[redirects]]
+  from = "/api/*"
+  to = "https://comp229-assignment4-portfolio-7ih4.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/auth/*"
+  to = "https://comp229-assignment4-portfolio-7ih4.onrender.com/auth/:splat"
+  status = 200
+  force = true
+
 # Single-page app fallback so client-side routes load on refresh.
 [[redirects]]
   from = "/*"

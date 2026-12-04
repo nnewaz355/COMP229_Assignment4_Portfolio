@@ -9,7 +9,7 @@ const handleResponse = async (response) => {
     }
 };
 const handleError = (err) => {
-    console.error("API call failed:", err);
+    if (err?.name !== "AbortError") console.error("API call failed:", err);
     throw err;
 };
 const create = async (user) => {
