@@ -59,11 +59,11 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: `http://localhost:${PORT}`,
+        target: `http://comp229-assignment4-portfolio-7ih4.onrender.com`,
         changeOrigin: true,
       },
       '/auth': {
-        target: `http://localhost:${PORT}`,
+        target: `http://comp229-assignment4-portfolio-7ih4.onrender.com`,
         changeOrigin: true,
       },
     },
