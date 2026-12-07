@@ -24,7 +24,7 @@ export default function Menu() {
                     </IconButton>
                 </Link>
                 <Link to="/users">
-                    <Button sx={{ color: isActive(location, "/users") }}>All Users</Button>
+                    <Button sx={{ color: isActive(location, "/users") }}>Users</Button>
                 </Link>
                 {!auth.isAuthenticated() && (
                     <>
